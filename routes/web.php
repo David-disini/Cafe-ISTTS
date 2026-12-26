@@ -8,8 +8,9 @@ Route::inertia('/', 'index')->name('index');
 // Route::inertia('/login', 'auth')->name('login');
 Route::inertia('/404', 'error')->name('error');
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/login', [AuthController::class, 'prosesLogin'])->name('login');
+Route::get('/register', [AuthController::class, 'register'])->name('register');
 
 Route::fallback(fn() => Inertia::render('error')
     ->toResponse(request())
