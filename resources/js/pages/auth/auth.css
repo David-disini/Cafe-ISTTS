@@ -161,6 +161,13 @@
     color: var(--ink-cream-soft);
 }
 
+.auth-optional {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--ink-cream-muted);
+}
+
 .auth-input {
     width: 100%;
     min-height: 48px;
