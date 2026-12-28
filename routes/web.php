@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,10 @@ Route::get('/login', [AuthController::class, 'login']);
 Route::post('/login', [AuthController::class, 'prosesLogin']);
 Route::get('/register', [AuthController::class, 'register']);
 Route::post('/register', [AuthController::class, 'prosesRegister']);
+Route::get('/logout', [AuthController::class, 'logout']);
+
+// Admin
+Route::get('/admin', [AdminController::class, 'homepage']);
 
 Route::fallback(fn() => Inertia::render('error')
     ->toResponse(request())

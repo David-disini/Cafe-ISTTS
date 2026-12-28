@@ -25,7 +25,7 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = User::create($validated);
+        User::create($validated);
 
         $request->session()->regenerate();
 
@@ -49,8 +49,16 @@ class AuthController extends Controller
             ]);
         }
 
-        $request->session()->regenerate();
+        if (Auth::user()->role == 'admin') {
+            return redirect()->intended('/admin');
+        } else {
+            return redirect()->intended('/');
+        }
+    }
 
-        return redirect()->intended('/');
+    public function logout()
+    {
+        Auth::logout();
+        return redirect()->intended('/login');
     }
 }
