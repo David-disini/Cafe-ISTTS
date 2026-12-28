@@ -176,6 +176,100 @@
     color: var(--ink-cream-muted);
 }
 
+.admin-users {
+    margin-top: 32px;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+        160deg,
+        rgba(38, 28, 20, 0.96) 0%,
+        rgba(29, 21, 15, 0.98) 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(246, 236, 220, 0.05);
+}
+
+.admin-users h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+}
+
+.admin-users > p {
+    margin: 0 0 18px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--ink-cream-soft);
+}
+
+.admin-users__form {
+    margin-bottom: 18px;
+}
+
+.admin-users__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--ink-cream);
+    color: var(--ink-walnut);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 220ms var(--ease-editorial),
+        background-color 200ms ease;
+}
+
+.admin-users__add:hover {
+    transform: translateY(-1px);
+    background: var(--accent-champagne-hover);
+}
+
+.admin-users__add:focus-visible {
+    outline: 2px solid var(--accent-champagne);
+    outline-offset: 3px;
+}
+
+.admin-users__table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-users__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+.admin-users__table th {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(246, 236, 220, 0.2);
+    color: var(--accent-champagne);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-users__table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--ink-cream);
+}
+
+.admin-users__table tbody tr:hover {
+    background: rgba(215, 178, 127, 0.06);
+}
+
+.admin-users__table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 @media (max-width: 860px) {
     .admin-cards {
         grid-template-columns: 1fr;
@@ -196,12 +290,14 @@
 
 @media (prefers-reduced-motion: reduce) {
     .admin-logout,
-    .admin-card {
+    .admin-card,
+    .admin-users__add {
         transition: none;
     }
 
     .admin-logout:hover,
-    .admin-card:hover {
+    .admin-card:hover,
+    .admin-users__add:hover {
         transform: none;
     }
 }

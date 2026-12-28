@@ -3,9 +3,23 @@ import "./homepage.css";
 
 interface AdminHomepageProps {
     totalUser: number;
+    member: number;
+    totalMenu: number;
+    user: Array<{
+        id: number;
+        name: string;
+        email: string;
+        role: string;
+        status: string;
+    }>;
 }
 
-export default function AdminHomepage({ totalUser }: AdminHomepageProps) {
+export default function AdminHomepage({
+    totalUser,
+    member,
+    totalMenu,
+    user,
+}: AdminHomepageProps) {
     const { auth } = usePage().props;
     const userName = auth.user?.name ?? "Admin";
     const STAT_CARDS = [
@@ -18,14 +32,14 @@ export default function AdminHomepage({ totalUser }: AdminHomepageProps) {
         {
             key: "member",
             label: "Member",
-            value: "—",
+            value: member,
             hint: "Customer dengan membership",
         },
         {
-            key: "total-karyawan",
-            label: "Total Karyawan",
-            value: "—",
-            hint: "Staff / admin aktif",
+            key: "total-menu",
+            label: "Total Menu",
+            value: totalMenu,
+            hint: "Menu yang dimiliki oleh Cafe",
         },
     ] as const;
 
@@ -68,6 +82,40 @@ export default function AdminHomepage({ totalUser }: AdminHomepageProps) {
                             <p className="admin-card__hint">{card.hint}</p>
                         </article>
                     ))}
+                </section>
+                <section className="admin-users" aria-label="Daftar user">
+                    <h1>Tabel User</h1>
+                    <p>Tempat untuk mengedit data user atau hapus akun user</p>
+                    <form className="admin-users__form" action="" method="post">
+                        <button className="admin-users__add" type="submit">
+                            Tambah User
+                        </button>
+                    </form>
+                    <div className="admin-users__table-wrap">
+                        <table className="admin-users__table">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {user.map((u) => (
+                                    <tr key={u.id}>
+                                        <td>{u.name}</td>
+                                        <td>{u.email}</td>
+                                        <td>{u.role}</td>
+                                        <td>{u.status}</td>
+                                        <td>Edit</td>
+                                        <td>Hapus</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
             </main>
         </div>
