@@ -10,7 +10,7 @@ interface AdminHomepageProps {
         name: string;
         email: string;
         role: string;
-        status: string;
+        status?: string | null;
     }>;
 }
 
@@ -20,7 +20,7 @@ export default function AdminHomepage({
     totalMenu,
     user,
 }: AdminHomepageProps) {
-    const { auth } = usePage().props;
+    const { auth, flash } = usePage().props;
     const userName = auth.user?.name ?? "Admin";
     const STAT_CARDS = [
         {
@@ -67,6 +67,12 @@ export default function AdminHomepage({
             </header>
 
             <main className="admin-main">
+                {flash.pesan && (
+                    <div className="admin-flash" role="status">
+                        {flash.pesan}
+                    </div>
+                )}
+
                 <h1>Halaman Utama</h1>
                 <p>Selamat datang Admin silakan memulai aktivitas anda</p>
 
@@ -108,9 +114,16 @@ export default function AdminHomepage({
                                         <td>{u.name}</td>
                                         <td>{u.email}</td>
                                         <td>{u.role}</td>
-                                        <td>{u.status}</td>
-                                        <td>Edit</td>
-                                        <td>Hapus</td>
+                                        <td>{u.status ?? "Aktif"}</td>
+                                        <td>
+                                            <span>Edit</span>{" "}
+                                            <Link
+                                                href={`/hapus/${u.id}`}
+                                                className="admin-users__delete"
+                                            >
+                                                Hapus
+                                            </Link>
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>

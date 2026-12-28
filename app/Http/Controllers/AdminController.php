@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Membership;
 use App\Models\Menu;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,5 +18,12 @@ class AdminController extends Controller
         $totalMenu = Menu::all()->count();
         $user = User::where('role', 'customer')->get();
         return Inertia::render('admin/homepage', compact('totalUser', 'member', 'totalMenu', 'user'));
+    }
+
+    public function hapus(int $id)
+    {
+        $user = User::where('role', 'customer')->findOrFail($id);
+        $user->delete();
+        return redirect()->back()->with('pesan', 'Berhasil hapus');
     }
 }
