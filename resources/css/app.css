@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap');
+@import 'lenis/dist/lenis.css';
 @import 'tailwindcss';
 
 @source '../views';
@@ -47,6 +48,11 @@
 html {
     scroll-behavior: smooth;
     background-color: var(--bg-espresso);
+}
+
+/* Lenis owns wheel inertia; CSS smooth scrolling would double-ease anchors. */
+html.lenis {
+    scroll-behavior: auto;
 }
 
 body {

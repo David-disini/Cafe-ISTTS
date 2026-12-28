@@ -139,6 +139,12 @@
     background-repeat: repeat;
 }
 
+.cafe-hero__ambient,
+.cafe-hero__snow,
+.cafe-hero__scroll {
+    will-change: transform, opacity;
+}
+
 .cafe-hero__inner {
     position: relative;
     z-index: 2;
@@ -148,6 +154,11 @@
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     align-items: center;
     gap: clamp(32px, 5vw, 72px);
+}
+
+.cafe-hero__parallax {
+    min-width: 0;
+    will-change: transform, opacity;
 }
 
 .cafe-hero__content {
@@ -1599,6 +1610,12 @@ a.ed-contact-row__value:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .cafe-hero__ambient,
+    .cafe-hero__snow,
+    .cafe-hero__scroll,
+    .cafe-hero__parallax {
+        will-change: auto;
+    }
     .cafe-hero__content,
     .cafe-hero__visual,
     .cafe-hero__scroll-line,

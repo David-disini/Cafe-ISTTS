@@ -263,7 +263,7 @@ export default function ReservationDrawer({
                     </button>
                 </header>
 
-                <div className="res-drawer__body">
+                <div className="res-drawer__body" data-lenis-prevent>
                     {confirmation ? (
                         <div className="res-ticket-wrap">
                             <div className="res-ticket">
