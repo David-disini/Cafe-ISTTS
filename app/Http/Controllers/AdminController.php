@@ -29,6 +29,6 @@ class AdminController extends Controller
     public function edit(int $id)
     {
         $user = User::where('role', 'customer')->findOrFail($id);
-        return redirect();
+        return redirect()->back()->with('pesan', 'Berhasil edit');
     }
 }
