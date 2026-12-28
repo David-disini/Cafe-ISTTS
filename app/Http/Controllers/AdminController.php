@@ -26,4 +26,10 @@ class AdminController extends Controller
         $user->delete();
         return redirect()->back()->with('pesan', 'Berhasil hapus');
     }
+
+    public function edit(int $id)
+    {
+        $user = User::where('role', 'customer')->findOrFail($id);
+        return redirect();
+    }
 }

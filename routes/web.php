@@ -16,8 +16,9 @@ Route::post('/register', [AuthController::class, 'prosesRegister']);
 Route::get('/logout', [AuthController::class, 'logout']);
 
 // Admin
-Route::get('/admin', [AdminController::class, 'homepage'])->name('admin.homepage');
-Route::get('/hapus/{id}', [AdminController::class, 'hapus'])->name('admin.users.hapus');
+Route::get('/admin', [AdminController::class, 'homepage']);
+Route::get('/hapus/{id}', [AdminController::class, 'hapus']);
+Route::get('/edit/{id}', [AdminController::class, 'edit']);
 
 Route::fallback(fn() => Inertia::render('error')
     ->toResponse(request())
